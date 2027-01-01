@@ -1733,10 +1733,10 @@ function escapeHtml(text) {
 const CHECKLIST_CONFIG = {
     anime: {
         yearMin: 1963,
-        yearMax: 2025,
+        yearMax: 2026,
         defaultStart: 2000,
         filePrefix: 'anime',
-        title: 'Anime Checklist 1963-2025'
+        title: 'Anime Checklist 1963-2026'
     },
     manga: {
         yearMin: 1946,

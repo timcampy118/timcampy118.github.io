@@ -1757,13 +1757,14 @@ let csvShowImages = true;
 let csvRawData = [];
 
 async function startCsvChecklist(type = 'anime') {
-    initTypeFilterDropdown();
-
+    
+    
     csvCatalogType = type;
     csvTypesInitialized = false;
     csvSelectedTypes = new Set();
     csvStateFilter = 'all';
-
+    
+    populateTypeFilterCheckboxes();
     const config = CHECKLIST_CONFIG[csvCatalogType];
     document.getElementById('filterDropdown').value = 'all';
     if(csvCatalogType==='anime'){
@@ -1796,6 +1797,7 @@ async function startCsvChecklist(type = 'anime') {
 
     syncLanguageToUI();
 
+    initTypeFilterDropdown();
     await refreshCsvGrid();
 }
 
@@ -2075,8 +2077,8 @@ function renderCsvGrid() {
             cell.className = 'csv-cell';
             const show = filtered[i];
             const displayTitle = show ? getCsvTitle(show) : '';
-            const showType = show?.type || 'Unknown';
-
+            const showType = show?.type ? formatTypeLabel(show.type) : 'Unknown';
+            
             if (!show) {
                 cell.textContent = `#${i + 1}`;
                 cell.dataset.state = '0';
@@ -2143,6 +2145,14 @@ function saveStateFor(year, entry, state) {
 }
 
 function populateTypeFilterCheckboxes() {
+    
+    const wrap = document.getElementById('typeFilterWrap');
+
+    if (csvCatalogType !== 'manga') {
+        wrap?.classList.add('hidden');
+        return;
+    }
+    
     const container = document.getElementById('typeFilterCheckboxes');
 
     if (!container) {
@@ -2150,13 +2160,6 @@ function populateTypeFilterCheckboxes() {
     }
 
     container.innerHTML = '';
-
-    const wrap = document.getElementById('typeFilterWrap');
-
-    if (csvCatalogType !== 'manga') {
-        wrap?.classList.add('hidden');
-        return;
-    }
 
     const types = [...csvAvailableTypes].sort();
 

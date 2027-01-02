@@ -1733,17 +1733,17 @@ function escapeHtml(text) {
 const CHECKLIST_CONFIG = {
     anime: {
         yearMin: 1963,
-        yearMax: 2025,
+        yearMax: 2026,
         defaultStart: 2000,
         filePrefix: 'anime',
-        title: 'Anime Checklist 1963-2025'
+        title: 'Anime Checklist 1963-2026'
     },
     manga: {
         yearMin: 1946,
-        yearMax: 2025,
+        yearMax: 2026,
         defaultStart: 2000,
         filePrefix: 'manga',
-        title: 'Manga Checklist 1946-2025'
+        title: 'Manga Checklist 1946-2026'
     }
 };
 let csvCatalogType = 'anime';
@@ -1948,6 +1948,15 @@ function handleYearRangeChange() {
     const end = parseInt(document.getElementById('endYearSelect').value);
     if (start > end) { alert('Start year must be <= end year.'); return; }
     refreshCsvGrid();
+}
+
+function formatTypeLabel(type) {
+    if (!type) return type;
+
+    return type
+        .split('_')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
 }
 
 async function fetchCsv(year) {
@@ -2187,7 +2196,7 @@ function populateTypeFilterCheckboxes() {
         });
 
         label.appendChild(checkbox);
-        label.appendChild(document.createTextNode(` ${type}`));
+        label.appendChild(document.createTextNode(` ${formatTypeLabel(type)}`));
 
         container.appendChild(label);
     });
